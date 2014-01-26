@@ -4,13 +4,14 @@
 
 Name:           pcsc-lite-ccid
 Version:        1.4.10
-Release:        2%{?dist}
+Release:        5%{?dist}
 Summary:        Generic USB CCID smart card reader driver
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://pcsclite.alioth.debian.org/ccid.html
 Source0:        http://alioth.debian.org/download.php/%{upstream_build}/ccid-%{version}.tar.bz2
+Patch1:         ccid-1.4.10-voltage.patch
 
 BuildRequires:  libusb1-devel
 BuildRequires:  pcsc-lite-devel >= %{pcsc_lite_ver}
@@ -29,6 +30,7 @@ PC/SC Lite daemon.
 
 %prep
 %setup -q -n ccid-%{version}
+%patch1 -b .voltage 
 
 
 %build
@@ -56,6 +58,15 @@ rm -rf $RPM_BUILD_ROOT/%{_sysconfdir}/reader.conf.d
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.4.10-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.4.10-4
+- Mass rebuild 2013-12-27
+
+* Tue Nov 26 2013 Robert Relyea <rrelyea@redat.com> - 1.4.10-3
+- bring in voltage patch
+
 * Thu Oct 24 2013 Robert Relyea <rrelyea@redat.com> - 1.4.10-2
 - rpmdiff cleanups
 
