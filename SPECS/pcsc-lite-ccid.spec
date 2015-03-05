@@ -4,7 +4,7 @@
 
 Name:           pcsc-lite-ccid
 Version:        1.4.10
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        Generic USB CCID smart card reader driver
 
 Group:          System Environment/Libraries
@@ -12,6 +12,7 @@ License:        LGPLv2+
 URL:            http://pcsclite.alioth.debian.org/ccid.html
 Source0:        http://alioth.debian.org/download.php/%{upstream_build}/ccid-%{version}.tar.bz2
 Patch1:         ccid-1.4.10-voltage.patch
+Patch2:		ccid-1.4.10-omnikey-3121.patch
 
 BuildRequires:  libusb1-devel
 BuildRequires:  pcsc-lite-devel >= %{pcsc_lite_ver}
@@ -31,6 +32,7 @@ PC/SC Lite daemon.
 %prep
 %setup -q -n ccid-%{version}
 %patch1 -b .voltage 
+%patch2 -b .omnikey
 
 
 %build
@@ -58,6 +60,9 @@ rm -rf $RPM_BUILD_ROOT/%{_sysconfdir}/reader.conf.d
 
 
 %changelog
+* Thu Sep 25 2014 Robert Relyea <rrelyea@redhat.com - 1.4.10-7
+- Allow longer apdu messages on omnikey.
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.4.10-5
 - Mass rebuild 2014-01-24
 
