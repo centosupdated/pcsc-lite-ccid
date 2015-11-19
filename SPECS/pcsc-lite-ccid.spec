@@ -4,7 +4,7 @@
 
 Name:           pcsc-lite-ccid
 Version:        1.4.10
-Release:        7%{?dist}
+Release:        10%{?dist}
 Summary:        Generic USB CCID smart card reader driver
 
 Group:          System Environment/Libraries
@@ -13,6 +13,8 @@ URL:            http://pcsclite.alioth.debian.org/ccid.html
 Source0:        http://alioth.debian.org/download.php/%{upstream_build}/ccid-%{version}.tar.bz2
 Patch1:         ccid-1.4.10-voltage.patch
 Patch2:		ccid-1.4.10-omnikey-3121.patch
+Patch3:		ccid-1.4.10-maxreaders.patch
+Patch4:		ccid-1.4.10-yubikey.patch
 
 BuildRequires:  libusb1-devel
 BuildRequires:  pcsc-lite-devel >= %{pcsc_lite_ver}
@@ -33,6 +35,8 @@ PC/SC Lite daemon.
 %setup -q -n ccid-%{version}
 %patch1 -b .voltage 
 %patch2 -b .omnikey
+%patch3 -b .maxreaders
+%patch4 -b .yubikey
 
 
 %build
@@ -60,6 +64,15 @@ rm -rf $RPM_BUILD_ROOT/%{_sysconfdir}/reader.conf.d
 
 
 %changelog
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com - 1.4.10-10
+- fix corrupted patch
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com - 1.4.10-9
+- Add support for YubiKey
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com - 1.4.10-8
+- Allow more access to more readers.
+
 * Thu Sep 25 2014 Robert Relyea <rrelyea@redhat.com - 1.4.10-7
 - Allow longer apdu messages on omnikey.
 
