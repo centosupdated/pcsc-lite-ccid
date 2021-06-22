@@ -4,7 +4,7 @@
 
 Name:           pcsc-lite-ccid
 Version:        1.4.29
-Release:        4%{?dist}
+Release:        5.1%{?dist}
 Summary:        Generic USB CCID smart card reader driver
 
 Group:          System Environment/Libraries
@@ -67,6 +67,12 @@ cp -p src/openct/LICENSE LICENSE.openct
 
 
 %changelog
+* Thu Jun 17 2021 Bob Relyea <rrelyea@redhat.com> - 1.4.29-5.1
+- rebuild to retrigger CI
+
+* Thu Jun 17 2021 Bob Relyea <rrelyea@redhat.com> - 1.4.29-5
+- Increase readers from 32 to 48.
+
 * Thu Jun 11 2020 Bob Relyea <rrelyea@redhat.com> - 1.4.29-4
 - update the reader list from new readers added to upstream ccid 1.4.32
 

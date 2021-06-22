@@ -6,7 +6,7 @@ diff -up ./src/ccid_ifdhandler.h.readers_32 ./src/ccid_ifdhandler.h
   * see the definition of PCSCLITE_MAX_READERS_CONTEXTS in src/PCSC/pcsclite.h
   */
 -#define CCID_DRIVER_MAX_READERS 16
-+#define CCID_DRIVER_MAX_READERS 32
++#define CCID_DRIVER_MAX_READERS 48
  
  /*
   * CCID driver specific functions
