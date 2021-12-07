@@ -2,8 +2,8 @@
 %global pcsc_lite_ver 1.8.9
 
 Name:           pcsc-lite-ccid
-Version:        1.4.34
-Release:        5%{?dist}
+Version:        1.4.36
+Release:        1%{?dist}
 Summary:        Generic USB CCID smart card reader driver
 
 License:        LGPLv2+
@@ -13,6 +13,7 @@ Source1:        https://ccid.apdu.fr/files/ccid-%{version}.tar.bz2.asc
 Source2:        gpgkey-F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E.gpg
 Patch0:         ccid-1.4.26-omnikey-3121.patch
 Patch1:         ccid-1.4.34-maxreaders.patch
+Patch2:         ccid-1.4.36-etoken.patch
 
 BuildRequires: make
 BuildRequires:  perl-interpreter
@@ -40,7 +41,7 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %setup -q -n ccid-%{version}
 %patch0 -p1 -b .omnikey
 %patch1 -p0 -b .maxreaders
-
+%patch2 -p1 -b .etoken
 
 %build
 %configure --enable-twinserial
@@ -68,6 +69,9 @@ cp -p src/openct/LICENSE LICENSE.openct
 
 
 %changelog
+* Thu Nov 18 2021 Jakub Jelen <jjelen@redhat.com> - 1.4.36-1
+- Rebase to current version from Fedora (#2017830)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.4.34-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
